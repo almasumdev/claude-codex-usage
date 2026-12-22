@@ -1,0 +1,95 @@
+{
+  "name": "ai-usage",
+  "displayName": "AI Usage",
+  "description": "Your Claude and Codex plan limits in the status bar.",
+  "version": "0.1.0",
+  "publisher": "eazyverse",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiUsage.show",
+        "title": "Show limits",
+        "category": "AI Usage"
+      },
+      {
+        "command": "aiUsage.refresh",
+        "title": "Refresh",
+        "category": "AI Usage"
+      }
+    ],
+    "configuration": {
+      "title": "AI Usage",
+      "properties": {
+        "aiUsage.refreshMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 2,
+          "maximum": 60,
+          "order": 1,
+          "description": "How often to check your limits, in minutes."
+        },
+        "aiUsage.showClaude": {
+          "type": "boolean",
+          "default": true,
+          "order": 2,
+          "description": "Show Claude limits."
+        },
+        "aiUsage.showCodex": {
+          "type": "boolean",
+          "default": true,
+          "order": 3,
+          "description": "Show Codex limits."
+        },
+        "aiUsage.notifications": {
+          "type": "boolean",
+          "default": true,
+          "order": 4,
+          "description": "Tell me when a limit reaches 90% and when it resets."
+        },
+        "aiUsage.codexPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "order": 5,
+          "description": "Full path to the Codex program. Leave empty to find it automatically."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "check": "tsc --noEmit",
+    "test": "node esbuild.js --tests && node --test out-test/*.test.js",
+    "smoke": "node esbuild.js && node scripts/smoke.js",
+    "package": "node esbuild.js && vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "~20.19",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3"
+  }
+}

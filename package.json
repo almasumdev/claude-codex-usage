@@ -2,8 +2,8 @@
   "name": "claude-codex-limits",
   "displayName": "AI Usage: Claude and Codex Limits",
   "description": "Claude Code and Codex usage limits in the status bar: 5 hour and weekly limits, reset times and a warning before you run out.",
-  "version": "0.3.0",
-  "publisher": "eazyverse",
+  "version": "0.3.1",
+  "publisher": "almasumdev",
   "license": "MIT",
   "private": true,
   "repository": {

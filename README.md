@@ -44,7 +44,23 @@ You only need the one you use.
 
 ## Install
 
-AI Usage is not on the VS Code Marketplace or Open VSX yet. Install it from GitHub. The same file works on all three systems.
+AI Usage is on the VS Code Marketplace. It is not on Open VSX yet.
+
+### From the VS Code Marketplace
+
+1. In VS Code, open the Extensions view.
+2. Search for "AI Usage: Claude and Codex Limits" (or `almasumdev.claude-codex-limits`).
+3. Choose Install.
+
+Updates arrive by themselves. You can also start from the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=almasumdev.claude-codex-limits), or install it from a terminal:
+
+```
+code --install-extension almasumdev.claude-codex-limits
+```
+
+### From a .vsix file on GitHub
+
+The same file works on all three systems. An extension installed this way does not update itself.
 
 1. Open the [latest release](https://github.com/almasumdev/claude-codex-usage/releases/latest) and download `claude-codex-limits-<version>.vsix`.
 2. In VS Code, open the Extensions view.
@@ -57,11 +73,13 @@ Or install it from a terminal, in the folder that holds the file. Replace `<vers
 code --install-extension claude-codex-limits-<version>.vsix
 ```
 
+The `code` command, for either way of installing:
+
 1. Windows: run it in PowerShell or Command Prompt.
 2. macOS: if `code` is not found, open VS Code, press Cmd+Shift+P and run "Shell Command: Install 'code' command in PATH" first.
 3. Linux: run it in any terminal.
 
-A `.vsix` install does not update itself. To hear about new versions, open the [repository](https://github.com/almasumdev/claude-codex-usage), choose Watch, then Custom, then Releases.
+To hear about new versions of the `.vsix` file, open the [repository](https://github.com/almasumdev/claude-codex-usage), choose Watch, then Custom, then Releases.
 
 ## Settings
 

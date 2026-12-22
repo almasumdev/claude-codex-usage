@@ -44,7 +44,7 @@ First, on GitHub: under Settings, Environments, create an environment named `pub
 
 ### VS Code Marketplace
 
-1. Sign in at https://marketplace.visualstudio.com/manage and create the publisher `eazyverse` if it does not exist yet.
+1. Sign in at https://marketplace.visualstudio.com/manage and create the publisher `almasumdev` if it does not exist yet.
 2. Open the publisher, choose "Trusted Publishing" and create a policy. Repository owner `almasumdev`, repository `claude-codex-usage`, workflow `release.yml`, environment `publish`.
 3. On GitHub, under Settings, Secrets and variables, Actions, Variables, add `PUBLISH_VS_MARKETPLACE` with the value `true`.
 
@@ -55,7 +55,7 @@ The first publish needs a token. After that the token is deleted.
 1. Create an Eclipse account at https://accounts.eclipse.org with your GitHub user name in it.
 2. Sign in at https://open-vsx.org with GitHub. Under Settings, connect your Eclipse account and sign the Publisher Agreement.
 3. Under Settings, Access Tokens, create a token.
-4. Create the namespace once: `npx ovsx create-namespace eazyverse -p <token>`.
+4. Create the namespace once: `npx ovsx create-namespace almasumdev -p <token>`.
 5. Ask for ownership of the namespace: open an issue at https://github.com/EclipseFdn/open-vsx.org/issues/new/choose. Trusted publishing needs an owner.
 6. On GitHub, add the token as the secret `OVSX_PAT` in the `publish` environment, and add the variable `PUBLISH_OPEN_VSX` with the value `true`.
 7. Publish the first version (see below).

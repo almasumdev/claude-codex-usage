@@ -4,6 +4,13 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-22
+
+### Changed
+
+1. The extension ID is now `almasumdev.claude-codex-limits`.
+2. If you installed 0.3.0 or older from GitHub, uninstall `eazyverse.claude-codex-limits` first. Otherwise you have two copies installed, and they clash.
+
 ## [0.3.0] - 2026-12-22
 
 ### Changed
@@ -45,5 +52,6 @@ The Claude numbers come from an address that Anthropic has not documented. It ma
 
 A private build under the name `ai-usage`. It was not released.
 
+[0.3.1]: https://github.com/almasumdev/claude-codex-usage/releases/tag/v0.3.1
 [0.3.0]: https://github.com/almasumdev/claude-codex-usage/releases/tag/v0.3.0
 [0.2.0]: https://github.com/almasumdev/claude-codex-usage/releases/tag/v0.2.0

@@ -212,7 +212,7 @@ class AiUsage implements vscode.Disposable {
     });
     if (picked?.action === 'refresh') await this.refresh();
     if (picked?.action === 'settings') {
-      await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:eazyverse.claude-codex-limits');
+      await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:almasumdev.claude-codex-limits');
     }
   }
 

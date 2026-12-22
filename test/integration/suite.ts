@@ -57,7 +57,7 @@ export async function run(): Promise<void> {
   log(`the suite is running in VS Code ${vscode.version}`);
 
   const extension = await step('find the extension', () => {
-    const found = vscode.extensions.getExtension('eazyverse.claude-codex-limits');
+    const found = vscode.extensions.getExtension('almasumdev.claude-codex-limits');
     assert.ok(found, 'the extension was not loaded');
     return found;
   });
@@ -95,7 +95,7 @@ export async function run(): Promise<void> {
     const storage = path.join(process.env.AI_USAGE_TEST_USER_DATA ?? '', 'User', 'globalStorage');
     assert.ok(fs.existsSync(storage), `VS Code storage is not at ${storage}`);
     assert.ok(
-      !fs.existsSync(path.join(storage, 'eazyverse.claude-codex-limits', 'state.json')),
+      !fs.existsSync(path.join(storage, 'almasumdev.claude-codex-limits', 'state.json')),
       'Claude or Codex was treated as installed',
     );
   });

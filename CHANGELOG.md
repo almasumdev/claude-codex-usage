@@ -4,6 +4,17 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-22
+
+### Changed
+
+1. Each status bar item now shows the 5 hour and weekly limit side by side, or just the one your plan has. Before, it showed only your fullest limit.
+2. A model's own limit stays in the hover and the list. The status bar names it when it is your fullest limit and at 75% or more, or when there is no other limit to show.
+
+### Fixed
+
+1. Another extension's status bar item could sit between the Claude and Codex items.
+
 ## [0.2.0] - 2026-12-22
 
 The first public release.
@@ -34,4 +45,5 @@ The Claude numbers come from an address that Anthropic has not documented. It ma
 
 A private build under the name `ai-usage`. It was not released.
 
+[0.3.0]: https://github.com/almasumdev/claude-codex-usage/releases/tag/v0.3.0
 [0.2.0]: https://github.com/almasumdev/claude-codex-usage/releases/tag/v0.2.0

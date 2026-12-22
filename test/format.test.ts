@@ -24,8 +24,8 @@ const T = new Date(2026, 11, 22, 10, 0).getTime();
 
 const state: ProviderState = {
   windows: [
-    { key: 'a', label: '5 hours', usedPercent: 95, resetsAt: T + 2 * HOUR + 10 * MIN },
-    { key: 'b', label: 'Week', usedPercent: 72, resetsAt: T + 116 * HOUR },
+    { key: 'session::', label: '5 hours', usedPercent: 95, resetsAt: T + 2 * HOUR + 10 * MIN },
+    { key: 'weekly_all::', label: 'Week', usedPercent: 72, resetsAt: T + 116 * HOUR },
   ],
   fetchedAt: T - 3 * MIN,
   checkedAt: T - 3 * MIN,
@@ -53,15 +53,73 @@ test('reset and updated text', () => {
   assert.equal(updatedText(T - 3 * MIN, T), 'Updated 3 min ago');
 });
 
-test('bar, colour and status bar text', () => {
+test('bar and colour', () => {
   assert.equal(bar(0), '░░░░░░░░░░');
   assert.equal(bar(45), '█████░░░░░');
   assert.equal(bar(130), '██████████');
   assert.deepEqual([null, 74, 75, 89, 90].map(level), ['normal', 'normal', 'warning', 'warning', 'error']);
-  assert.equal(statusText('codex', state, T), '$(hubot) Codex 95%');
-  assert.equal(statusText('claude', { ...state, problem: 'signedOut' }, T), '$(history) Claude 95%');
+});
+
+const limit = (key: string, label: string, usedPercent: number, resetsAt: number | null = T + HOUR) => ({
+  key,
+  label,
+  usedPercent,
+  resetsAt,
+});
+const session = (used: number) => limit('session::', '5 hours', used);
+const week = (used: number) => limit('weekly_all::', 'Week', used);
+const fable = (used: number) => limit('weekly_scoped:Fable:', 'Week, Fable', used);
+const itemText = (windows: ProviderState['windows'], provider: 'claude' | 'codex' = 'claude') =>
+  statusText(provider, { ...state, windows }, T);
+
+test('status bar lists the 5 hour and weekly limits', () => {
+  const codex = [limit('codex:300', '5 hours', 17), limit('codex:10080', 'Week', 75)];
+  assert.equal(itemText(codex, 'codex'), '$(hubot) Codex 5h 17% | Week 75%');
+  assert.equal(itemText([session(12), week(49)]), '$(sparkle) Claude 5h 12% | Week 49%');
+  assert.equal(itemText([week(49), session(12)]), '$(sparkle) Claude 5h 12% | Week 49%');
+  assert.equal(itemText([week(49)]), '$(sparkle) Claude Week 49%');
+  assert.equal(itemText([]), '$(sparkle) Claude');
+});
+
+test('status bar leaves out a limit past its reset time', () => {
+  const passed = { ...session(95), resetsAt: T - 1 };
+  assert.equal(itemText([passed, week(49)]), '$(sparkle) Claude Week 49%');
+  assert.equal(itemText([passed, { ...week(49), resetsAt: T }]), '$(sparkle) Claude');
+  assert.equal(itemText([{ ...week(49), resetsAt: null }]), '$(sparkle) Claude Week 49%');
+});
+
+test('status bar names a model limit only when it has to', () => {
+  const main = [session(12), week(49)];
+  assert.equal(itemText([...main, fable(2)]), '$(sparkle) Claude 5h 12% | Week 49%');
+  assert.equal(itemText([...main, fable(74)]), '$(sparkle) Claude 5h 12% | Week 49%');
+  assert.equal(itemText([...main, fable(75)]), '$(sparkle) Claude 5h 12% | Week 49% | Week, Fable 75%');
+  assert.equal(itemText([...main, fable(92)]), '$(sparkle) Claude 5h 12% | Week 49% | Week, Fable 92%');
+  assert.equal(itemText([session(92), week(49), fable(92)]), '$(sparkle) Claude 5h 92% | Week 49%');
+  assert.equal(itemText([...main, { ...fable(92), resetsAt: T - 1 }]), '$(sparkle) Claude 5h 12% | Week 49%');
+});
+
+test('status bar shows the fullest model limit when there is no plan limit', () => {
+  const other = limit('codex_other:300', '5 hours, Codex other', 30);
+  assert.equal(itemText([fable(2), other], 'codex'), '$(hubot) Codex 5h, Codex other 30%');
+  assert.equal(itemText([{ ...session(95), resetsAt: T - 1 }, fable(2)]), '$(sparkle) Claude Week, Fable 2%');
+});
+
+test('status bar labels are short, and a repeated key still counts', () => {
+  const labels = ['5 hours', '1 hour', '1 day', '2 weeks', '30 min', 'Week', 'Limit', 'Monthly'];
+  const windows = labels.map((label, i) => limit(i === 0 ? 'codex:300' : `codex:300#${i + 1}`, label, i));
+  assert.equal(
+    itemText(windows, 'codex'),
+    '$(hubot) Codex 5h 0% | 1h 1% | 1d 2% | 2w 3% | 30m 4% | Week 5% | Limit 6% | Monthly 7%',
+  );
+  assert.equal(itemText([limit('codex:primary', 'Limit', 8)], 'codex'), '$(hubot) Codex Limit 8%');
+});
+
+test('status bar icon shows old numbers and a running check', () => {
+  assert.equal(statusText('claude', { ...state, problem: 'signedOut' }, T), '$(history) Claude 5h 95% | Week 72%');
   assert.equal(statusText('claude', { ...state, windows: [], problem: 'offline' }, T), '$(warning) Claude');
-  assert.equal(statusText('claude', state, T, true), '$(sync~spin) Claude 95%');
+  assert.equal(statusText('claude', state, T + 200 * HOUR), '$(sparkle) Claude');
+  assert.equal(statusText('claude', { ...state, problem: 'offline' }, T + 200 * HOUR), '$(warning) Claude');
+  assert.equal(statusText('claude', state, T, true), '$(sync~spin) Claude 5h 95% | Week 72%');
 });
 
 test('a limit past its reset time no longer drives the status bar', () => {

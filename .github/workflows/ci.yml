@@ -13,7 +13,7 @@ jobs:
   test:
     name: ${{ matrix.os }}, VS Code ${{ matrix.vscode }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -42,14 +42,26 @@ jobs:
         run: npm run check:vsix
       - name: Integration test in VS Code (Linux, with a virtual screen)
         if: runner.os == 'Linux'
+        timeout-minutes: 5
         run: xvfb-run -a npm run test:integration
         env:
           VSCODE_VERSION: ${{ matrix.vscode }}
       - name: Integration test in VS Code
         if: runner.os != 'Linux'
+        timeout-minutes: 5
         run: npm run test:integration
         env:
           VSCODE_VERSION: ${{ matrix.vscode }}
+      # Screenshot, call stack and VS Code logs. CI has no sign-ins, so there is nothing private in them.
+      - name: Keep what a failed macOS run showed
+        if: failure() && runner.os == 'macOS'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-failure
+          path: out-test/failure
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 3
       # One universal file. The release uses this exact one.
       - name: Keep the vsix
         if: matrix.os == 'ubuntu-latest' && matrix.vscode == 'stable'

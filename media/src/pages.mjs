@@ -63,7 +63,7 @@ export function buildPages(format, iconSvg) {
     return `<div class="item ${level} ${hovered ? 'hovered' : ''}">${text}</div>`;
   };
   const statusBar = (state, { left = false, hovered } = {}) => `<div class="bar"><div>${
-    left ? `<div class="item">${label('$(git-branch) main')}</div><div class="item">${label('$(error) 0 $(warning) 0')}</div>` : ''
+    left ? `<div class="item">${label('$(git-branch) main')}</div>` : ''
   }</div><div>${statusItem('claude', state, hovered === 'claude')}${statusItem('codex', state, hovered === 'codex')}<div class="item edge">${icon('bell')}</div></div></div>`;
 
   // Renders just the markdown that tooltipMarkdown() writes: bold, a table, code and plain text.
@@ -117,7 +117,7 @@ export function buildPages(format, iconSvg) {
          .mark svg { display: block; width: 176px; height: 176px; }
          h1 { margin: 0; font-size: 164px; line-height: 176px; font-weight: 600; letter-spacing: -3px; }
          .line { position: absolute; left: 96px; top: 294px; margin: 0; font-size: 47px; line-height: 58px; }
-         .strip { position: absolute; left: 96px; top: 424px; width: 418.46px; transform: scale(2.6); transform-origin: 0 0; border-radius: 4px; overflow: hidden;
+         .strip { position: absolute; left: 96px; top: 424px; width: 494.55px; transform: scale(2.2); transform-origin: 0 0; border-radius: 4px; overflow: hidden;
            font-family: "Segoe UI", system-ui, sans-serif; box-shadow: 0 5px 14px rgba(8, 18, 38, .35); }`,
       ),
     },
@@ -125,11 +125,11 @@ export function buildPages(format, iconSvg) {
       file: 'status-bar.png', width: 800, height: 266, scale: 2,
       html: page(
         `<div class="canvas states">${state('Normal', 'Below 75%', NORMAL)}${state('Yellow', 'From 75%', YELLOW)}${state('Red', 'From 90%', RED)}</div>`,
-        `.states { height: 266px; padding: 32px 40px; display: flex; flex-direction: column; justify-content: space-between; }
+        `.states { height: 266px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
          .state { display: flex; align-items: center; justify-content: space-between; }
          .caption b { display: block; font-size: 18px; line-height: 24px; font-weight: 600; color: #ededed; }
          .caption span { font-size: 15px; line-height: 22px; color: #a6a6a6; }
-         .strip { width: 290px; zoom: 1.9; border: 1px solid #2a2b2c; border-radius: 4px; overflow: hidden; }`,
+         .strip { width: 416px; zoom: 1.5; border: 1px solid #2a2b2c; border-radius: 4px; overflow: hidden; }`,
       ),
     },
     {
@@ -138,8 +138,8 @@ export function buildPages(format, iconSvg) {
         `<div class="canvas scene"><div class="float">${hover('claude', NORMAL)}</div><div class="strip">${statusBar(NORMAL, { left: true, hovered: 'claude' })}</div></div>`,
         `/* At this zoom the blocks of the bar land on whole pixels, so they join without seams. */
          .scene { height: 352px; }
-         .float { position: absolute; right: 24px; bottom: 32px; zoom: 1.679; }
-         .strip { position: absolute; left: 0; right: 0; bottom: 0; zoom: 1.679; border-top: 1px solid #2a2b2c; }`,
+         .float { position: absolute; right: 120px; bottom: 32px; zoom: 1.5; }
+         .strip { position: absolute; left: 0; right: 0; bottom: 0; zoom: 1.5; border-top: 1px solid #2a2b2c; }`,
       ),
     },
     {

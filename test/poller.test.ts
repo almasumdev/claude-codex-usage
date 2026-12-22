@@ -14,10 +14,14 @@ let count = 0;
 const freshDir = () => path.join(root, String(++count), 'storage');
 
 const MIN = 60_000;
+// The tests move time themselves: on a fast computer two polls can share a real millisecond.
+let time = Date.now();
+const clock = () => time;
+const later = (ms = 1000) => void (time += ms);
 const both: ProviderId[] = ['claude', 'codex'];
 const good = (usedPercent: number): Outcome => ({
   ok: true,
-  windows: [{ key: 'w', label: 'Week', usedPercent, resetsAt: Date.now() + 60 * MIN }],
+  windows: [{ key: 'w', label: 'Week', usedPercent, resetsAt: clock() + 60 * MIN }],
 });
 
 /** Each window has its own Store and Poller over the same folder. */
@@ -30,7 +34,7 @@ function window(dir: string, claude: Outcome, codex: Outcome = good(10), delay =
     return outcome;
   };
   const store = new Store(dir);
-  const poller = new Poller(store, { claude: fetcher('claude', claude), codex: fetcher('codex', codex) });
+  const poller = new Poller(store, { claude: fetcher('claude', claude), codex: fetcher('codex', codex) }, clock);
   const poll = (manual = false) =>
     poller.poll({ providers: both, intervalMs: 5 * MIN, manual }, (_id, found) => events.push(...found));
   return { calls, events, store, poller, poll };
@@ -47,6 +51,7 @@ test('several windows make one request per interval', async () => {
   assert.equal(b.store.load().providers.claude?.windows[0].usedPercent, 95);
   assert.equal(a.events.length + b.events.length, 1);
   // A manual refresh asks again, but does not repeat the notice.
+  later();
   await b.poll(true);
   assert.equal(a.calls.claude + b.calls.claude, 2);
   assert.equal(a.events.length + b.events.length, 1);
@@ -56,7 +61,10 @@ test('two refreshes at once still ask once', async () => {
   const dir = freshDir();
   const a = window(dir, good(1), good(1), 700);
   const b = window(dir, good(1), good(1), 700);
-  await Promise.all([a.poll(true), b.poll(true)]);
+  const pending = Promise.all([a.poll(true), b.poll(true)]);
+  // Both have asked. The one answer arrives after that.
+  later();
+  await pending;
   assert.equal(a.calls.claude + b.calls.claude, 1);
 });
 
@@ -66,8 +74,19 @@ test('one provider failing does not hide the other, and 429 holds a refresh back
   const state = w.store.load();
   assert.equal(state.providers.claude?.problem, 'rateLimited');
   assert.equal(state.providers.codex?.windows[0].usedPercent, 10);
+  later();
   await w.poll(true);
   assert.deepEqual(w.calls, { claude: 1, codex: 2 });
+});
+
+test('a manual refresh in the same millisecond as a finished check does not ask again', async () => {
+  const w = window(freshDir(), good(1), good(1));
+  await w.poll();
+  await w.poll(true);
+  assert.deepEqual(w.calls, { claude: 1, codex: 1 });
+  later(1);
+  await w.poll(true);
+  assert.deepEqual(w.calls, { claude: 2, codex: 2 });
 });
 
 test('a fetcher that throws is recorded as an error', async () => {
@@ -77,7 +96,7 @@ test('a fetcher that throws is recorded as an error', async () => {
       throw new Error('boom');
     },
     codex: async () => good(3),
-  });
+  }, clock);
   await poller.poll({ providers: both, intervalMs: 5 * MIN, manual: false }, () => undefined);
   assert.equal(store.load().providers.claude?.problem, 'error');
   assert.equal(store.load().providers.codex?.problem, null);

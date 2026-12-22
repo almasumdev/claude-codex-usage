@@ -1,16 +1,53 @@
 {
-  "name": "ai-usage",
-  "displayName": "AI Usage",
-  "description": "Your Claude and Codex plan limits in the status bar.",
-  "version": "0.1.0",
+  "name": "claude-codex-limits",
+  "displayName": "AI Usage: Claude and Codex Limits",
+  "description": "Claude Code and Codex usage limits in the status bar: 5 hour and weekly limits, reset times and a warning before you run out.",
+  "version": "0.2.0",
   "publisher": "eazyverse",
   "license": "MIT",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/almasumdev/claude-codex-usage.git"
+  },
+  "homepage": "https://github.com/almasumdev/claude-codex-usage#readme",
+  "bugs": {
+    "url": "https://github.com/almasumdev/claude-codex-usage/issues"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#24457a",
+    "theme": "dark"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
   "categories": [
+    "AI",
+    "Visualization",
     "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "anthropic",
+    "codex",
+    "openai codex",
+    "openai",
+    "chatgpt",
+    "ai",
+    "usage",
+    "usage limits",
+    "usage monitor",
+    "rate limit",
+    "rate limits",
+    "quota",
+    "plan limits",
+    "weekly limit",
+    "5 hour limit",
+    "session limit",
+    "status bar",
+    "statusbar"
   ],
   "main": "./dist/extension.js",
   "extensionKind": [
@@ -82,14 +119,18 @@
     "build": "node esbuild.js",
     "check": "tsc --noEmit",
     "test": "node esbuild.js --tests && node --test out-test/*.test.js",
+    "test:integration": "node esbuild.js --integration && node out-test/integration/run.js",
     "smoke": "node esbuild.js && node scripts/smoke.js",
-    "package": "node esbuild.js && vsce package --no-dependencies --allow-missing-repository"
+    "package": "node esbuild.js && vsce package --no-dependencies",
+    "check:vsix": "node scripts/check-vsix.js"
   },
   "devDependencies": {
     "@types/node": "~20.19",
     "@types/vscode": "~1.90.0",
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
+    "ovsx": "^1.5.0",
     "typescript": "~5.9.3"
   }
 }

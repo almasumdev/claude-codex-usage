@@ -1,0 +1,48 @@
+name: Bug report
+description: Something is wrong or stopped working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste a token, a `.credentials.json` file or chat logs.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      placeholder: |
+        1.
+        2.
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool
+      options: [Claude, Codex, Both]
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: AI Usage and VS Code. Say if you use a remote window, WSL or a container.
+      placeholder: AI Usage 0.2.0, VS Code 1.107
+    validations:
+      required: true

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Two half gauges facing each other. Each fills from the bottom up. -->
+  <rect width="256" height="256" rx="56" fill="#24457a"/>
+  <g fill="none" stroke-width="34" stroke-linecap="round">
+    <g stroke="#4a6da6">
+      <path d="M106 53.2A78 78 0 0 0 106 202.8"/>
+      <path d="M150 53.2A78 78 0 0 1 150 202.8"/>
+    </g>
+    <path stroke="#7fe3d0" pathLength="100" stroke-dasharray="52 200" d="M106 202.8A78 78 0 0 1 106 53.2"/>
+    <path stroke="#ffc53d" pathLength="100" stroke-dasharray="80 200" d="M150 202.8A78 78 0 0 0 150 53.2"/>
+  </g>
+</svg>

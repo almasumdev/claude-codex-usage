@@ -11,6 +11,15 @@ const common = {
 };
 
 function options() {
+  if (process.argv.includes('--integration')) {
+    // Built apart from the unit tests: these two run in and around a real VS Code.
+    return {
+      ...common,
+      entryPoints: ['test/integration/run.ts', 'test/integration/suite.ts'],
+      outdir: 'out-test/integration',
+      external: ['vscode', '@vscode/test-electron'],
+    };
+  }
   if (!process.argv.includes('--tests')) {
     return { ...common, entryPoints: ['src/extension.ts'], outfile: 'dist/extension.js', minify: true };
   }

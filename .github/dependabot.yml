@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ['*']
+    ignore:
+      # Must match the oldest VS Code in "engines". Raise both by hand, together.
+      - dependency-name: '@types/vscode'
+      # Follows the Node version inside VS Code, not the newest Node.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']

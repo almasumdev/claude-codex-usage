@@ -53,7 +53,9 @@ class AiUsage implements vscode.Disposable {
       const item = vscode.window.createStatusBarItem(
         `aiUsage.${id}`,
         vscode.StatusBarAlignment.Right,
-        101 - index,
+        // Above the editor's own items (Ln/Col, language and so on, at about 100.x),
+        // so an open file never splits the two apart.
+        102 - index,
       );
       item.name = `AI Usage (${NAMES[id]})`;
       item.command = 'aiUsage.show';
@@ -209,7 +211,7 @@ class AiUsage implements vscode.Disposable {
     });
     if (picked?.action === 'refresh') await this.refresh();
     if (picked?.action === 'settings') {
-      await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:eazyverse.ai-usage');
+      await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:eazyverse.claude-codex-limits');
     }
   }
 

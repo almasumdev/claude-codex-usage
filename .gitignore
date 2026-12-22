@@ -1,4 +1,7 @@
 node_modules/
 dist/
 out-test/
+.vscode-test/
+release/
 *.vsix
+*.sha256

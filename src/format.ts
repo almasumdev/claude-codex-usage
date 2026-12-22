@@ -67,9 +67,14 @@ export function problemText(provider: ProviderId, problem: Problem): string {
   }
 }
 
+/** Limits that have not passed their reset time. */
+function liveOnly(windows: LimitWindow[], now: number): LimitWindow[] {
+  return windows.filter((w) => w.resetsAt === null || w.resetsAt > now);
+}
+
 /** The fullest limit that has not passed its reset time. */
 export function headline(windows: LimitWindow[], now: number): number | null {
-  const live = windows.filter((w) => w.resetsAt === null || w.resetsAt > now);
+  const live = liveOnly(windows, now);
   return live.length > 0 ? Math.max(...live.map((w) => w.usedPercent)) : null;
 }
 
@@ -80,17 +85,47 @@ export function level(used: number | null): 'error' | 'warning' | 'normal' {
 
 const ICONS: Record<ProviderId, string> = { claude: 'sparkle', codex: 'hubot' };
 
+/**
+ * Keys that src/parse.ts gives to limits for the whole plan. A model or surface limit has
+ * another key. "#2" only tells apart two limits that would share a key.
+ */
+const PLAN_KEY = /^(session::|weekly_all::|codex:(\d+|primary|secondary))(#\d+)?$/;
+
+/** "5 hours" becomes "5h". Anything else stays as it is. */
+function shortLabel(label: string): string {
+  return label.replace(/^(\d+) (hour|day|week|min)s?(?=,|$)/, (_, count, unit) => count + unit[0]);
+}
+
+/**
+ * The limits named in the status bar: the plan limits, 5 hour first. A model or surface
+ * limit joins only when there is nothing else, or when it alone explains the warning colour.
+ */
+function statusLimits(windows: LimitWindow[], now: number): LimitWindow[] {
+  const live = liveOnly(windows, now);
+  const shown = live.filter((w) => PLAN_KEY.test(w.key));
+  shown.sort((a, b) => Number(b.key.startsWith('session:')) - Number(a.key.startsWith('session:')));
+  const [scoped] = live.filter((w) => !PLAN_KEY.test(w.key)).sort((a, b) => b.usedPercent - a.usedPercent);
+  if (
+    scoped &&
+    (shown.length === 0 ||
+      (scoped.usedPercent >= WARN_PERCENT && shown.every((w) => scoped.usedPercent > w.usedPercent)))
+  ) {
+    shown.push(scoped);
+  }
+  return shown;
+}
+
 export function statusText(
   provider: ProviderId,
   state: ProviderState,
   now: number,
   busy = false,
 ): string {
-  const used = headline(state.windows, now);
+  const limits = statusLimits(state.windows, now);
   const stale = state.problem !== null;
-  const icon = busy ? 'sync~spin' : !stale ? ICONS[provider] : used === null ? 'warning' : 'history';
-  const value = used === null ? '' : ` ${used}%`;
-  return `$(${icon}) ${NAMES[provider]}${value}`;
+  const icon = busy ? 'sync~spin' : !stale ? ICONS[provider] : limits.length === 0 ? 'warning' : 'history';
+  const values = limits.map((w) => `${shortLabel(w.label)} ${w.usedPercent}%`).join(' | ');
+  return `$(${icon}) ${NAMES[provider]}${values && ` ${values}`}`;
 }
 
 export function noteText(provider: ProviderId, state: ProviderState): string | undefined {

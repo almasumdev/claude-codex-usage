@@ -53,9 +53,10 @@ class AiUsage implements vscode.Disposable {
       const item = vscode.window.createStatusBarItem(
         `aiUsage.${id}`,
         vscode.StatusBarAlignment.Right,
-        // Above the editor's own items (Ln/Col, language and so on, at about 100.x),
-        // so an open file never splits the two apart.
-        102 - index,
+        // Above the editor's own items (Ln/Col, language and so on, at about 100.x), so an
+        // open file never splits the two apart. Other extensions often use whole numbers,
+        // so these are unusual, very close fractions that leave no room between them.
+        102.0432 - index * 0.0001,
       );
       item.name = `AI Usage (${NAMES[id]})`;
       item.command = 'aiUsage.show';

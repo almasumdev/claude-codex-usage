@@ -27,8 +27,8 @@ The pictures are drawn previews with example numbers.
 
 ## Features
 
-1. Separate `Claude` and `Codex` items in the status bar. Each shows your fullest limit.
-2. An item turns yellow at 75% and red at 90%.
+1. Separate `Claude` and `Codex` items in the status bar, next to each other. Each shows the 5 hour and weekly limit side by side, or just the one your plan has.
+2. An item turns yellow at 75% and red at 90%. If a model's own limit is the reason, the item shows that one too.
 3. Hover to see every limit, its reset time and when the numbers were last updated.
 4. Click to see the same list, with Refresh and Settings.
 5. A notification when a limit reaches 90%, and another when that limit has reset.
@@ -104,7 +104,7 @@ If you want fewer checks, raise `aiUsage.refreshMinutes`. If you only use Claude
 
 ### How do I see my Claude Code weekly limit in VS Code?
 
-Install AI Usage and sign in to Claude Code with your Claude plan. Hover the `Claude` item in the status bar. The weekly limit is listed as "Week", with the percent used and the reset time. The number on the status bar itself is your fullest limit, which may be a different one.
+Install AI Usage and sign in to Claude Code with your Claude plan. Hover the `Claude` item in the status bar. The weekly limit is listed as "Week", with the percent used and the reset time. The status bar item shows the percent too, as "Week" next to the 5 hour limit ("5h").
 
 ### When does my Codex limit reset?
 
